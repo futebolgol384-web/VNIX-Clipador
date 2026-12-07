@@ -4,68 +4,77 @@ App Android de clipes, legendas e split-screen (Kotlin + Compose + Media3).
 
 ---
 
-## APK pronto para testar
+## APK pronto para baixar
 
-O build mais recente que funcionou está neste run:
+**Build que funcionou (recomendado):**
 
-**https://github.com/futebolgol384-web/CLIPADOR-/actions/runs/47903936311**
+https://github.com/futebolgol384-web/CLIPADOR-/actions/runs/47903936311
 
 1. Abra o link
-2. Role até **Artifacts**
-3. Baixe **VNIX-Clipador-APK**
-4. Extraia o `app-debug.apk` e instale no celular
+2. Em **Artifacts** baixe **VNIX-Clipador-APK**
+3. Extraia o `app-debug.apk` (~24 MB)
+4. Instale no celular (permita fontes desconhecidas)
 
-> Atenção: este é um APK **debug**. Serve para testar. Para distribuir de verdade precisa de APK de **release assinado**.
+> Este APK é **debug** (para testar). Serve bem para uso pessoal.  
+> Para distribuir / publicar na Play Store precisa de **release assinado**.
+
+Repositório com o código completo e builds:  
+**https://github.com/futebolgol384-web/CLIPADOR-**
 
 ---
 
-## O que ainda falta para ficar 100% bom
+## Otimizações já aplicadas no CLIPADOR-
 
-### 1. Assinatura de Release (obrigatório)
-- Hoje o APK é debug
-- Precisa gerar um keystore e assinar o release
-- Colocar as senhas como Secrets no GitHub
+No `app/build.gradle.kts` do repositório principal já está:
 
-### 2. Tamanho e otimização
-- Ligar `isMinifyEnabled = true` + R8
-- Ligar `isShrinkResources = true`
-- Ativar ABI splits (arm64-v8a + armeabi-v7a)
-- Limitar idiomas com `resConfigs("pt", "en")`
+- `isMinifyEnabled = true` (R8)
+- `isShrinkResources = true`
+- `resConfigs("pt", "en")` → APK menor
+- **ABI splits** (`armeabi-v7a` + `arm64-v8a` + universal)
+- `versionCode = 2` / `versionName = "1.1.0"`
 
-### 3. Estabilidade
-- Tratar erros de processamento de vídeo (vídeo muito grande / formato inválido)
-- Cancelar jobs pesados (Media3 Transformer) quando o usuário sair da tela
+Ou seja: o código já está preparado para gerar APKs menores e mais otimizados.
+
+---
+
+## O que ainda falta para ficar 100%
+
+### 1. APK de Release assinado (principal)
+- Gerar um keystore de upload
+- Colocar no GitHub Secrets:
+  - `KEYSTORE_PATH` ou arquivo do keystore
+  - `STORE_PASSWORD`
+  - `KEY_PASSWORD`
+- Rodar `assembleRelease` no Actions
+
+### 2. Estabilidade
+- Tratar vídeo muito grande / formato inválido
+- Cancelar jobs do Media3 Transformer ao sair da tela
 - Evitar estouro de memória em celulares fracos
 
-### 4. Segurança
+### 3. Segurança
 - Nunca deixar chave da API (Gemini etc.) dentro do APK
-- Usar Secrets do GitHub + BuildConfig / local.properties
+- Usar Secrets + BuildConfig
 
-### 5. UX
-- Explicar bem as permissões (armazenamento, microfone)
-- Feedback visual claro enquanto processa clipe/legenda
-- Mensagens de erro amigáveis
-
-### 6. Qualidade de produção
-- Crash reporting (Firebase Crashlytics ou Sentry)
-- Ícones e adaptive icon bem feitos
+### 4. UX e qualidade
+- Explicar permissões (armazenamento, microfone)
+- Feedback claro enquanto processa
+- Crash reporting (Crashlytics / Sentry)
 - Testar em aparelhos fracos
 
 ---
 
-## Repositórios relacionados
+## Repositórios
 
 | Repositório | Situação |
 |-------------|----------|
-| [CLIPADOR-](https://github.com/futebolgol384-web/CLIPADOR-) | Projeto completo + builds que geram APK |
-| [VNIX-Clipador](https://github.com/futebolgol384-web/VNIX-Clipador) | Este repositório (documentação + otimizações) |
-| [CLIPADOR-2.0](https://github.com/futebolgol384-web/CLIPADOR-2.0) | Versão alternativa |
+| [CLIPADOR-](https://github.com/futebolgol384-web/CLIPADOR-) | Projeto completo + APKs gerados pelo Actions |
+| [VNIX-Clipador](https://github.com/futebolgol384-web/VNIX-Clipador) | Documentação e status das otimizações |
 
 ---
 
-## Próximos passos recomendados
+## Próximo passo recomendado
 
-1. Baixar e testar o APK do link acima
-2. Criar keystore de release
-3. Ativar minify + shrink + ABI splits no `build.gradle.kts`
-4. Gerar APK de release assinado pelo GitHub Actions
+1. Testar o APK do link acima no celular  
+2. Se estiver bom, criar keystore de release  
+3. Configurar Secrets e gerar APK de **release** assinado  
